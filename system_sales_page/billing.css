@@ -1,0 +1,418 @@
+/* BILLING SPECIFIC STYLES */
+
+.billing-wrapper {
+    padding-top: 100px;
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+.billing-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Controls Panel */
+.controls-panel {
+    padding: 2rem;
+    position: sticky;
+    top: 100px;
+}
+
+.controls-panel h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+.form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.form-section h3 {
+    font-size: 1.1rem;
+    color: var(--accent-primary);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .half {
+    flex: 1;
+}
+
+.item-inputs button {
+    margin-top: 1rem;
+}
+
+/* Invoice Panel (Screen view) */
+.invoice-panel {
+    background: #ffffff;
+    color: #111;
+    border-radius: 8px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* Override dark theme locally for invoice preview */
+.invoice-panel h2, .invoice-panel h3 {
+    color: #111;
+}
+.invoice-panel p {
+    color: #444;
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.company-details .invoice-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #222;
+    margin-bottom: 0.5rem;
+}
+
+.invoice-meta {
+    text-align: right;
+}
+
+.invoice-meta h2 {
+    font-size: 2.5rem;
+    color: #999;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.invoice-customer {
+    margin-bottom: 2rem;
+}
+
+.invoice-customer h3 {
+    font-size: 1rem;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.invoice-customer p {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Invoice Table */
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+
+.invoice-table th {
+    background: #f8f9fa;
+    color: #333;
+    padding: 12px;
+    text-align: left;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid #ddd;
+}
+
+.invoice-table th:last-child {
+    text-align: right;
+}
+
+.invoice-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #eee;
+    color: #222;
+}
+
+.invoice-table td:last-child {
+    text-align: right;
+}
+
+.invoice-table tr:hover {
+    background: #fafafa;
+}
+
+.remove-btn {
+    color: #ff4757;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.remove-btn:hover {
+    color: #ff0000;
+    transform: scale(1.1);
+}
+
+.edit-btn {
+    color: #4a90e2;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+    margin-right: 10px;
+}
+
+.edit-btn:hover {
+    color: #357abd;
+    transform: scale(1.1);
+}
+
+/* Invoice Summary */
+.invoice-summary {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 2px solid #ddd;
+    margin-bottom: 3rem;
+}
+
+.payment-info {
+    flex: 1;
+}
+
+.payment-info h3 {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
+.total-info {
+    width: 300px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.grand-total {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #111;
+    border-top: 2px dashed #ccc;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+}
+
+.invoice-footer {
+    text-align: center;
+    color: #888;
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
+    margin-bottom: 2rem;
+}
+
+.invoice-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.btn-lg {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+}
+
+/* PRINT MEDIA QUERY */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    .no-print {
+        display: none !important; /* Hides navbar and controls */
+    }
+    .billing-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .billing-container {
+        display: block; /* Removes grid layout */
+    }
+    .invoice-panel {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+    /* Ensure colors print correctly */
+    .invoice-table th {
+        background-color: #f0f0f0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Handle printable report views */
+    .only-print {
+        display: block !important;
+    }
+
+    body.printing-report .no-print,
+    body.printing-report .billing-wrapper,
+    body.printing-report .modal-overlay,
+    body.printing-report .invoice-panel {
+        display: none !important;
+    }
+}
+
+.only-print {
+    display: none;
+}
+
+/* MODAL STYLES */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--bg-alt);
+    width: 90%;
+    max-width: 600px;
+    padding: 2rem;
+    color: white;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1rem;
+}
+
+.modal-header h2 { font-size: 1.5rem; }
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.close-btn:hover { color: white; }
+
+.btn-text {
+    background: none; border: none;
+    color: var(--accent-primary);
+    cursor: pointer; font-size: 0.9rem;
+    transition: 0.2s;
+}
+.btn-text:hover { color: white; }
+
+/* Dark table for Modal */
+.ui-table th {
+    background: rgba(0,240,255,0.1);
+    color: white;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.ui-table td {
+    color: white;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 8px;
+}
+.ui-table input {
+    padding: 8px;
+    font-size: 0.95rem;
+    width: 100%;
+    color: #00f0ff !important;
+    background: #111116 !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    border-radius: 4px;
+}
+
+.ui-table input:focus {
+    background: #1a1a24 !important;
+    border-color: #00f0ff !important;
+    color: #ffffff !important;
+}
+
+/* =========================================
+   LOGIN OVERLAY (Integrated)
+========================================= */
+
+#loginOverlay {
+    z-index: 9999;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+}
+
+.login-card {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.shake {
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.admin-badge {
+    background: rgba(0, 240, 255, 0.2);
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+}
+
+.cashier-badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
